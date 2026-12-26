@@ -7,7 +7,9 @@ The history is kept in memory only: it is never written to disk and disappears w
 ## Download
 
 <!-- download:start -->
-No version has been released yet.
+**[Download Mac Paste Cache 0.1.0](https://github.com/ademediuk/mac-paste-cache/releases/download/v0.1.0/MacPasteCache-0.1.0.dmg)** (macOS 13 or later, Intel and Apple Silicon)
+
+[Release notes](https://github.com/ademediuk/mac-paste-cache/releases/tag/v0.1.0) · [SHA-256 checksum](https://github.com/ademediuk/mac-paste-cache/releases/download/v0.1.0/MacPasteCache-0.1.0.dmg.sha256)
 <!-- download:end -->
 
 [All versions](../../releases)
