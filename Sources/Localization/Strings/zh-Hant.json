@@ -78,7 +78,10 @@
   "helpSkipTitle": "哪些內容不會儲存",
   "helpSkipBody": "影像、檔案，以及被密碼管理程式標記為隱藏的密碼。未標記的密碼會被儲存。",
   "helpMemoryTitle": "歷史記錄保存在哪裡",
+  "aboutTagline": "複製過的一切，一個快速鍵即達。",
   "aboutVersion": "版本 %@",
   "aboutBuild": "建置 %@",
-  "aboutDownloads": "GitHub 上的專案與下載"
+  "aboutDownload": "下載",
+  "aboutFeatures": "功能",
+  "aboutPrivacy": "隱私權"
 }

@@ -78,7 +78,10 @@
   "helpSkipTitle": "O que não é salvo",
   "helpSkipBody": "Imagens, arquivos e senhas que o gerenciador marca como ocultas. Senhas sem essa marca são salvas.",
   "helpMemoryTitle": "Onde fica o histórico",
+  "aboutTagline": "Tudo o que você copiou, a um atalho de distância.",
   "aboutVersion": "Versão %@",
   "aboutBuild": "Compilação %@",
-  "aboutDownloads": "Projeto e downloads no GitHub"
+  "aboutDownload": "Baixar",
+  "aboutFeatures": "Recursos",
+  "aboutPrivacy": "Privacidade"
 }

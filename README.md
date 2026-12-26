@@ -1,4 +1,4 @@
-# Mac Paste Cache
+<h1><img src="docs/banner.svg" alt="Mac Paste Cache: everything you copied, one shortcut away" width="100%"></h1>
 
 A small macOS menu bar app that remembers the text you copy, so you can paste it again.
 
@@ -107,14 +107,14 @@ The app does not appear in the Dock; its icon is in the menu bar. To get back to
 | History | number of entries, largest entry size (up to 1 MB), clearing the history |
 | Appearance | language and theme; for the history panel: font size, position, number of visible entries |
 | Help | how to paste an entry, what is not saved, where the history is kept |
-| About | version, build number, link to the downloads |
+| About | version, build number, links to the downloads, features and privacy notes |
 
 The keyboard shortcut must include at least two modifier keys, one of them `⌃` or `⌘`. If the shortcut is already used by macOS or another app, the previous one stays in effect.
 
 ## Privacy
 
 - Only the settings are saved to disk. Clipboard contents are never written to files or logs.
-- The app does not access the network. The link on the About tab opens in your browser.
+- The app does not access the network. The links on the About tab open in your browser.
 - The Accessibility permission is used only to press `⌘V` after you choose an entry.
 - Text that a password manager marks as concealed is neither read nor saved. The app recognizes the [nspasteboard.org](http://nspasteboard.org) markers.
 - Empty text, text over the size limit, images, and files are not saved either.
@@ -156,7 +156,7 @@ swift test
 | `Localization` | interface texts in 20 languages |
 | `MacPasteCache` | windows, menus, and `AppDelegate`, which puts all the parts together |
 
-The app and menu bar icons are in `Resources`; `scripts/build-app.sh` copies them into the `.app`.
+The app and menu bar icons are in `Resources`; `scripts/build-app.sh` copies them into the `.app`. The banner above is `docs/banner.svg`.
 
 macOS does not notify apps about clipboard changes, so the app checks the clipboard’s change counter twice a second. It reads the clipboard itself only when the counter has changed.
 

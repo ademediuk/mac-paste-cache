@@ -78,7 +78,10 @@
   "helpSkipTitle": "저장되지 않는 항목",
   "helpSkipBody": "이미지, 파일, 암호 관리자가 숨김으로 표시한 암호. 표시되지 않은 암호는 저장됩니다.",
   "helpMemoryTitle": "기록 보관 위치",
+  "aboutTagline": "복사한 모든 것을 단축키 하나로.",
   "aboutVersion": "버전 %@",
   "aboutBuild": "빌드 %@",
-  "aboutDownloads": "GitHub의 프로젝트 및 다운로드"
+  "aboutDownload": "다운로드",
+  "aboutFeatures": "기능",
+  "aboutPrivacy": "개인정보 보호"
 }

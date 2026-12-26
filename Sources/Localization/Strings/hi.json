@@ -78,7 +78,10 @@
   "helpSkipTitle": "क्या सहेजा नहीं जाता",
   "helpSkipBody": "चित्र, फ़ाइलें और वे पासवर्ड जिन्हें पासवर्ड मैनेजर छिपा हुआ चिह्नित करता है। बिना चिह्न वाले पासवर्ड सहेजे जाते हैं।",
   "helpMemoryTitle": "इतिहास कहाँ रहता है",
+  "aboutTagline": "आपका कॉपी किया सब कुछ, बस एक शॉर्टकट दूर।",
   "aboutVersion": "संस्करण %@",
   "aboutBuild": "बिल्ड %@",
-  "aboutDownloads": "GitHub पर प्रोजेक्ट और डाउनलोड"
+  "aboutDownload": "डाउनलोड",
+  "aboutFeatures": "सुविधाएँ",
+  "aboutPrivacy": "गोपनीयता"
 }

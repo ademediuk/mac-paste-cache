@@ -38,5 +38,5 @@ public enum StringKey: String, CaseIterable, Sendable {
     case helpMemoryTitle
 
     // About
-    case aboutVersion, aboutBuild, aboutDownloads
+    case aboutTagline, aboutVersion, aboutBuild, aboutDownload, aboutFeatures, aboutPrivacy
 }

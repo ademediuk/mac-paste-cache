@@ -78,7 +78,10 @@
   "helpSkipTitle": "哪些内容不会保存",
   "helpSkipBody": "图像、文件，以及被密码管理器标记为隐藏的密码。未标记的密码会被保存。",
   "helpMemoryTitle": "历史记录保存在哪里",
+  "aboutTagline": "复制过的一切，一个快捷键即达。",
   "aboutVersion": "版本 %@",
   "aboutBuild": "构建 %@",
-  "aboutDownloads": "GitHub 上的项目与下载"
+  "aboutDownload": "下载",
+  "aboutFeatures": "功能",
+  "aboutPrivacy": "隐私"
 }

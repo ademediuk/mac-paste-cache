@@ -78,7 +78,10 @@
   "helpSkipTitle": "Cosa non viene salvato",
   "helpSkipBody": "Le immagini, i file e le password che il gestore contrassegna come nascoste. Le password non contrassegnate vengono salvate.",
   "helpMemoryTitle": "Dove si trova la cronologia",
+  "aboutTagline": "Tutto ciò che hai copiato, a una scorciatoia di distanza.",
   "aboutVersion": "Versione %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Progetto e download su GitHub"
+  "aboutDownload": "Scarica",
+  "aboutFeatures": "Funzionalità",
+  "aboutPrivacy": "Privacy"
 }

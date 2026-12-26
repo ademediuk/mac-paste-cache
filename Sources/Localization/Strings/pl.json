@@ -78,7 +78,10 @@
   "helpSkipTitle": "Co nie jest zapisywane",
   "helpSkipBody": "Obrazy, pliki i hasła oznaczone przez menedżera haseł jako ukryte. Nieoznaczone hasła są zapisywane.",
   "helpMemoryTitle": "Gdzie jest historia",
+  "aboutTagline": "Wszystko, co skopiujesz, pod jednym skrótem.",
   "aboutVersion": "Wersja %@",
   "aboutBuild": "Kompilacja %@",
-  "aboutDownloads": "Projekt i pliki do pobrania w serwisie GitHub"
+  "aboutDownload": "Pobierz",
+  "aboutFeatures": "Funkcje",
+  "aboutPrivacy": "Prywatność"
 }

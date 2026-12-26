@@ -78,7 +78,10 @@
   "helpSkipTitle": "Yang tidak disimpan",
   "helpSkipBody": "Gambar, file, dan kata sandi yang ditandai tersembunyi oleh pengelola kata sandi. Kata sandi tanpa tanda tetap disimpan.",
   "helpMemoryTitle": "Tempat riwayat disimpan",
+  "aboutTagline": "Semua yang Anda salin, cukup satu pintasan.",
   "aboutVersion": "Versi %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Proyek dan unduhan di GitHub"
+  "aboutDownload": "Unduh",
+  "aboutFeatures": "Fitur",
+  "aboutPrivacy": "Privasi"
 }

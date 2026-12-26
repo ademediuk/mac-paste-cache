@@ -78,7 +78,10 @@
   "helpSkipTitle": "Neler kaydedilmez",
   "helpSkipBody": "Görüntüler, dosyalar ve parola yöneticinizin gizli olarak işaretlediği parolalar. İşaretlenmemiş parolalar kaydedilir.",
   "helpMemoryTitle": "Geçmiş nerede tutulur",
+  "aboutTagline": "Kopyaladığınız her şey bir kısayol uzağınızda.",
   "aboutVersion": "Sürüm %@",
   "aboutBuild": "Derleme %@",
-  "aboutDownloads": "GitHub’da proje ve indirmeler"
+  "aboutDownload": "İndir",
+  "aboutFeatures": "Özellikler",
+  "aboutPrivacy": "Gizlilik"
 }

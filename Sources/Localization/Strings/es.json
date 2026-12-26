@@ -78,7 +78,10 @@
   "helpSkipTitle": "Qué no se guarda",
   "helpSkipBody": "Las imágenes, los archivos y las contraseñas que tu gestor marca como ocultas. Las contraseñas sin marcar sí se guardan.",
   "helpMemoryTitle": "Dónde se guarda el historial",
+  "aboutTagline": "Todo lo que copiaste, a un atajo de distancia.",
   "aboutVersion": "Versión %@",
   "aboutBuild": "Compilación %@",
-  "aboutDownloads": "Proyecto y descargas en GitHub"
+  "aboutDownload": "Descargar",
+  "aboutFeatures": "Funciones",
+  "aboutPrivacy": "Privacidad"
 }

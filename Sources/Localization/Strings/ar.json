@@ -78,7 +78,10 @@
   "helpSkipTitle": "ما الذي لا يُحفظ",
   "helpSkipBody": "الصور والملفات وكلمات السر التي يضع عليها مدير كلمات السر علامة الإخفاء. تُحفظ كلمات السر التي لا تحمل هذه العلامة.",
   "helpMemoryTitle": "أين يُحفظ السجل",
+  "aboutTagline": "كل ما نسخته على بُعد اختصار واحد.",
   "aboutVersion": "الإصدار %@",
   "aboutBuild": "البنية %@",
-  "aboutDownloads": "المشروع والتنزيلات على GitHub"
+  "aboutDownload": "تنزيل",
+  "aboutFeatures": "الميزات",
+  "aboutPrivacy": "الخصوصية"
 }

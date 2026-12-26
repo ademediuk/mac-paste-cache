@@ -78,7 +78,10 @@
   "helpSkipTitle": "Wat niet wordt bewaard",
   "helpSkipBody": "Afbeeldingen, bestanden en wachtwoorden die je wachtwoordbeheerder als verborgen markeert. Niet-gemarkeerde wachtwoorden worden bewaard.",
   "helpMemoryTitle": "Waar de geschiedenis staat",
+  "aboutTagline": "Alles wat je hebt gekopieerd, één sneltoets verwijderd.",
   "aboutVersion": "Versie %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Project en downloads op GitHub"
+  "aboutDownload": "Download",
+  "aboutFeatures": "Functies",
+  "aboutPrivacy": "Privacy"
 }

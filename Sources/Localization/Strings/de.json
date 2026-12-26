@@ -78,7 +78,10 @@
   "helpSkipTitle": "Was nicht gespeichert wird",
   "helpSkipBody": "Bilder, Dateien und Passwörter, die dein Passwortmanager als verborgen markiert. Nicht markierte Passwörter werden gesichert.",
   "helpMemoryTitle": "Wo der Verlauf liegt",
+  "aboutTagline": "Alles Kopierte, nur einen Kurzbefehl entfernt.",
   "aboutVersion": "Version %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Projekt und Downloads auf GitHub"
+  "aboutDownload": "Laden",
+  "aboutFeatures": "Funktionen",
+  "aboutPrivacy": "Datenschutz"
 }

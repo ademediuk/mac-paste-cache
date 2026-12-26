@@ -78,7 +78,10 @@
   "helpSkipTitle": "Những gì không được lưu",
   "helpSkipBody": "Hình ảnh, tệp và mật khẩu được trình quản lý đánh dấu là ẩn. Mật khẩu không được đánh dấu vẫn được lưu.",
   "helpMemoryTitle": "Lịch sử nằm ở đâu",
+  "aboutTagline": "Mọi thứ bạn đã sao chép, chỉ cách một phím tắt.",
   "aboutVersion": "Phiên bản %@",
   "aboutBuild": "Bản dựng %@",
-  "aboutDownloads": "Dự án và bản tải về trên GitHub"
+  "aboutDownload": "Tải về",
+  "aboutFeatures": "Tính năng",
+  "aboutPrivacy": "Quyền riêng tư"
 }

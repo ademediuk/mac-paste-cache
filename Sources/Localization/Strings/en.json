@@ -78,7 +78,10 @@
   "helpSkipTitle": "What is not saved",
   "helpSkipBody": "Images, files, and passwords that your password manager marks as hidden. Unmarked passwords are saved.",
   "helpMemoryTitle": "Where history is kept",
+  "aboutTagline": "Everything you copied, one shortcut away.",
   "aboutVersion": "Version %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Project and downloads on GitHub"
+  "aboutDownload": "Download",
+  "aboutFeatures": "Features",
+  "aboutPrivacy": "Privacy"
 }

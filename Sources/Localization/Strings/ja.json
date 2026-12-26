@@ -78,7 +78,10 @@
   "helpSkipTitle": "保存されないもの",
   "helpSkipBody": "画像、ファイル、パスワードマネージャが非公開と指定したパスワード。指定のないパスワードは保存されます。",
   "helpMemoryTitle": "履歴の保存場所",
+  "aboutTagline": "コピーしたすべてを、ショートカットひとつで。",
   "aboutVersion": "バージョン %@",
   "aboutBuild": "ビルド %@",
-  "aboutDownloads": "GitHubのプロジェクトとダウンロード"
+  "aboutDownload": "ダウンロード",
+  "aboutFeatures": "機能",
+  "aboutPrivacy": "プライバシー"
 }

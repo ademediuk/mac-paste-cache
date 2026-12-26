@@ -78,7 +78,10 @@
   "helpSkipTitle": "Ce qui n’est pas enregistré",
   "helpSkipBody": "Les images, les fichiers et les mots de passe que votre gestionnaire marque comme masqués. Les mots de passe non marqués sont enregistrés.",
   "helpMemoryTitle": "Où se trouve l’historique",
+  "aboutTagline": "Tout ce que vous avez copié, à un raccourci près.",
   "aboutVersion": "Version %@",
   "aboutBuild": "Build %@",
-  "aboutDownloads": "Projet et téléchargements sur GitHub"
+  "aboutDownload": "Télécharger",
+  "aboutFeatures": "Fonctionnalités",
+  "aboutPrivacy": "Confidentialité"
 }
