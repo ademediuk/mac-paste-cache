@@ -4,7 +4,7 @@ import Core
 
 @MainActor
 public enum HotkeyFormatter {
-    /// Human-readable form such as "⌃⌥V". The space bar has no symbol, so its name is passed in.
+    /// Human-readable form such as "⇧⌘V". The space bar has no symbol, so its name is passed in.
     public static func string(for hotkey: Hotkey, spaceName: String) -> String {
         let key = Int(hotkey.keyCode) == kVK_Space ? spaceName : keyName(for: hotkey.keyCode)
         return hotkey.modifiers.symbols + key

@@ -103,6 +103,8 @@ final class AppSettingsTests: XCTestCase {
             Hotkey(keyCode: 9, modifiers: modifiers).isAllowed
         }
         XCTAssertTrue(allowed([.control, .option]))
+        // Otherwise the settings would replace the default with itself.
+        XCTAssertTrue(Hotkey.default.isAllowed)
         XCTAssertTrue(allowed([.command, .shift]))
         XCTAssertFalse(allowed([]))
         XCTAssertFalse(allowed([.command]), "⌘V belongs to the system")

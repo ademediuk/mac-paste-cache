@@ -1,4 +1,4 @@
-<h1><img src="docs/banner.svg" alt="Mac Paste Cache: everything you copied, one shortcut away" width="100%"></h1>
+<h1><img src="docs/banner.svg" alt="Mac Paste Cache: everything you copied, one shortcut away" width="680"></h1>
 
 A small macOS menu bar app that remembers the text you copy, so you can paste it again.
 
@@ -88,7 +88,7 @@ GitHub runs the tests, builds the `.dmg`, and creates a draft release. Review it
 ## Usage
 
 1. Copy text as usual.
-2. Press `⌃⌥V` in any app.
+2. Press `⌘⇧V` in any app.
 3. Select an entry with `↑` and `↓` and press `Enter`, or click it. The text is pasted into the window you were working in.
 
 To paste for you, the app needs permission in System Settings → Privacy & Security → Accessibility. macOS asks for it the first time you choose an entry. Without it, the entry is only put on the clipboard, and you press `⌘V` yourself.
@@ -109,7 +109,7 @@ The app does not appear in the Dock; its icon is in the menu bar. To get back to
 | Help | how to paste an entry, what is not saved, where the history is kept |
 | About | version, build number, links to the downloads, features and privacy notes |
 
-The keyboard shortcut must include at least two modifier keys, one of them `⌃` or `⌘`. If the shortcut is already used by macOS or another app, the previous one stays in effect.
+The keyboard shortcut must include at least two modifier keys, one of them `⌃` or `⌘`. If the shortcut is already used by macOS or another app, the previous one stays in effect. Many apps use the default `⌘⇧V` for “Paste and Match Style”; while Mac Paste Cache is running, it opens the history instead. If you need that command, choose another shortcut on the General tab.
 
 ## Privacy
 

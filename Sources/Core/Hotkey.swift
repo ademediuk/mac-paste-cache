@@ -35,8 +35,8 @@ public struct Hotkey: Sendable, Equatable, Codable {
         self.modifiers = modifiers
     }
 
-    /// ⌃⌥V: 9 is the virtual key code of V.
-    public static let `default` = Hotkey(keyCode: 9, modifiers: [.control, .option])
+    /// ⇧⌘V: 9 is the virtual key code of V.
+    public static let `default` = Hotkey(keyCode: 9, modifiers: [.command, .shift])
 
     /// Two modifiers, one of them ⌃ or ⌘. This keeps the app from taking over
     /// everyday shortcuts such as ⌘V, and from blocking typing with ⌥ and ⇧.
