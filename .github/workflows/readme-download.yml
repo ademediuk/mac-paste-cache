@@ -1,0 +1,55 @@
+name: README download link
+
+# Files of a draft release are not public, so the link is updated only after a person
+# has published the release. Run it by hand if a release was deleted or a run failed.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: readme-download
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      # Needed to push the changed README.
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # A release event checks out the tag by default.
+          ref: main
+          fetch-depth: 0
+      - name: Update the link
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The latest release, not the one that started this run: a prerelease or
+          # a fix for an old version must not replace the link to the newest one.
+          release="$(gh release view --json tagName,assets --jq '.tagName, .assets[].name')"
+          tag="$(head -n 1 <<< "$release")"
+          version="${tag#v}"
+          for file in "MacPasteCache-$version.dmg" "MacPasteCache-$version.dmg.sha256"; do
+            if ! grep -Fxq -- "$file" <<< "$release"; then
+              echo "::error::Release $tag has no file $file."
+              exit 1
+            fi
+          done
+          scripts/update-readme-download.sh "$GITHUB_REPOSITORY" "$version"
+
+          if git diff --quiet -- README.md; then
+            echo "The link is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update download link to $version" -- README.md
+          # main may have moved on since the checkout.
+          git pull --rebase origin main
+          git push origin HEAD:main

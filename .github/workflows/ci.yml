@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A newer push makes the running check of the same branch pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # One Intel and one Apple Silicon Mac.
+        os: [macos-15-intel, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift --version
+      - run: swift test
+      - name: Check the README download link script
+        run: |
+          copy="$RUNNER_TEMP/README.md"
+          cp README.md "$copy"
+          scripts/update-readme-download.sh owner/repo 1.2.3 "$copy"
+          grep -F "/owner/repo/releases/download/v1.2.3/MacPasteCache-1.2.3.dmg)" "$copy"
+          cp "$copy" "$copy.first"
+          scripts/update-readme-download.sh owner/repo 1.2.3 "$copy"
+          cmp "$copy.first" "$copy"
+      # Finds packaging problems before a release does.
+      - run: scripts/package.sh
