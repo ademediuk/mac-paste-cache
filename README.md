@@ -1,4 +1,4 @@
-<h1><img src="docs/banner.svg" alt="Mac Paste Cache: everything you copied, one shortcut away" width="680"></h1>
+<h1><img src="https://raw.githubusercontent.com/ademediuk/mac-paste-cache/main/docs/banner.svg" alt="Mac Paste Cache: everything you copied, one shortcut away" width="680"></h1>
 
 A small macOS menu bar app that remembers the text you copy, so you can paste it again.
 
