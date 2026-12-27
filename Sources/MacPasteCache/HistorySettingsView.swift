@@ -4,7 +4,7 @@ import SwiftUI
 struct HistorySettingsView: View {
     @ObservedObject var model: SettingsModel
     @ObservedObject var history: HistoryViewModel
-    @State private var isConfirmingClear = false
+    let askToClear: () -> Void
 
     private static let limits = [25, 50, 100, 250, 500, 1000]
     private static let entrySizes = [10_240, 102_400, 1_048_576]
@@ -33,17 +33,11 @@ struct HistorySettingsView: View {
 
             Section {
                 LabeledContent {
-                    Button(text(.clear), role: .destructive) { isConfirmingClear = true }
+                    Button(text(.clear), role: .destructive, action: askToClear)
                         .disabled(!history.canClear)
                 } label: {
                     Text(text(.historyCount, String(history.entries.count)))
                     Hint(text(.historyMemoryOnly))
-                }
-                .confirmationDialog(text(.clearTitle), isPresented: $isConfirmingClear) {
-                    Button(text(.clearConfirm), role: .destructive) { history.clear() }
-                    Button(text(.cancel), role: .cancel) {}
-                } message: {
-                    Text(text(.clearMessage))
                 }
             }
         }

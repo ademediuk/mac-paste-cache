@@ -170,31 +170,28 @@ final class SettingsViewTests: XCTestCase {
 
     func testClearingAsksFirst() throws {
         try withTab(.history) { window, model in
-            let titles = [model.localizer(.cancel), model.localizer(.clearConfirm)]
-            for (title, remaining) in zip(titles, [1, 0]) {
-                // A sheet, a popover or a window of its own, depending on the macOS version.
-                var question: (window: NSWindow, button: AccessibilityElement)?
-                // Pressed again if nothing opens: SwiftUI ignores a press until it has
-                // finished closing the previous question.
-                for _ in 0..<10 where question == nil {
-                    try press(model.localizer(.clear), in: window)
-                    waitUntil(timeout: 1) {
-                        for other in NSApp.windows where other.isVisible && other !== window {
-                            if let button = self.find(title, role: "AXButton", in: other) {
-                                question = (other, button)
-                            }
-                        }
-                        return question != nil
-                    }
-                }
+            // Cancelled twice: the question must open again every time.
+            let answers: [(StringKey, Int)] = [(.cancel, 1), (.cancel, 1), (.clearConfirm, 0)]
+            for (answer, remaining) in answers {
+                try press(model.localizer(.clear), in: window)
+                XCTAssertTrue(waitUntil { window.attachedSheet != nil }, "no question")
                 XCTAssertEqual(history.entries.count, 1)
-                let windows = NSApp.windows.filter(\.isVisible).map { "\(type(of: $0)) \($0.title)" }
-                let (dialog, button) = try XCTUnwrap(question, "no button \(title) in \(windows)")
-                button.press()
-                XCTAssertTrue(waitUntil { !dialog.isVisible }, "\(title) does not close the question")
-                XCTAssertTrue(waitUntil { self.history.entries.count == remaining }, title)
+                try press(model.localizer(answer), in: try XCTUnwrap(window.attachedSheet))
+                XCTAssertTrue(waitUntil { window.attachedSheet == nil }, "\(answer) does not close the question")
+                XCTAssertTrue(waitUntil { self.history.entries.count == remaining }, answer.rawValue)
             }
             XCTAssertTrue(shows("Entries: 0", in: window))
+        }
+    }
+
+    func testClearQuestionInEveryLanguage() {
+        for language in AppLanguage.allCases {
+            let text = Localizer(language: language)
+            let alert = SettingsWindow.makeClearAlert(text)
+            XCTAssertEqual(alert.messageText, text(.clearTitle))
+            XCTAssertEqual(alert.informativeText, text(.clearMessage))
+            XCTAssertEqual(alert.buttons.map(\.title), [text(.clearConfirm), text(.cancel)])
+            XCTAssertEqual(alert.buttons.map(\.keyEquivalent), ["", "\u{1b}"], language.rawValue)
         }
     }
 

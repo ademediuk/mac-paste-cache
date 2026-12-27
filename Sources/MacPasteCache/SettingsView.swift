@@ -11,6 +11,8 @@ struct SettingsView: View {
     let showHistory: () -> Void
     let quit: () -> Void
     @State var tab: SettingsTab = .general
+    /// Set by the window, which shows the question.
+    var askToClear: () -> Void = {}
 
     var body: some View {
         let text = model.localizer
@@ -19,7 +21,7 @@ struct SettingsView: View {
                 GeneralSettingsView(model: model)
                     .tabItem { Text(text(.tabGeneral)) }
                     .tag(SettingsTab.general)
-                HistorySettingsView(model: model, history: history)
+                HistorySettingsView(model: model, history: history, askToClear: askToClear)
                     .tabItem { Text(text(.tabHistory)) }
                     .tag(SettingsTab.history)
                 AppearanceSettingsView(model: model)

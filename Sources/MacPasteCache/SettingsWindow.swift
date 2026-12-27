@@ -1,6 +1,7 @@
 import AppKit
 import Combine
 import Core
+import Localization
 import SwiftUI
 
 /// The settings window. Its size is fixed, but never exceeds the screen: the tabs
@@ -21,6 +22,10 @@ final class SettingsWindow: NSWindow {
         // macOS must not save the window's state to disk.
         isRestorable = false
 
+        var content = content
+        content.askToClear = { [weak self, model = content.model, history = content.history] in
+            self?.askToClear(history, text: model.localizer)
+        }
         let hostingView = NSHostingView(rootView: content)
         // The window sets its own size.
         hostingView.sizingOptions = []
@@ -33,6 +38,28 @@ final class SettingsWindow: NSWindow {
             .merge(with: NotificationCenter.default.publisher(for: NSWindow.didChangeScreenNotification, object: self))
             .sink { [weak self] _ in self?.fitToScreen() }
             .store(in: &observers)
+    }
+
+    /// Not a SwiftUI dialog: on macOS 15 it may not open again after Cancel, because its
+    /// state can stay "presented" without a dialog on the screen.
+    private func askToClear(_ history: HistoryViewModel, text: Localizer) {
+        guard attachedSheet == nil else { return }
+        Self.makeClearAlert(text).beginSheetModal(for: self) { answer in
+            if answer == .alertFirstButtonReturn { history.clear() }
+        }
+    }
+
+    static func makeClearAlert(_ text: Localizer) -> NSAlert {
+        let alert = NSAlert()
+        alert.messageText = text(.clearTitle)
+        alert.informativeText = text(.clearMessage)
+        let clear = alert.addButton(withTitle: text(.clearConfirm))
+        clear.hasDestructiveAction = true
+        // Enter must not erase the history by accident.
+        clear.keyEquivalent = ""
+        // AppKit assigns Esc only to a button with the English title "Cancel".
+        alert.addButton(withTitle: text(.cancel)).keyEquivalent = "\u{1b}"
+        return alert
     }
 
     private func fitToScreen() {
