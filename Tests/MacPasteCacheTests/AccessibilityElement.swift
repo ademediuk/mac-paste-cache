@@ -32,7 +32,7 @@ struct AccessibilityElement {
     var all: [AccessibilityElement] { [self] + children.flatMap(\.all) }
 
     func press() {
-        if let control = object as? NSControl {
+        if let control = object as? NSControl ?? (object as? NSCell)?.controlView as? NSControl {
             control.performClick(nil)
         } else {
             _ = object.perform(NSSelectorFromString("accessibilityPerformPress"))

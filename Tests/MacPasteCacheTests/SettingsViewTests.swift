@@ -63,12 +63,10 @@ final class SettingsViewTests: XCTestCase {
 
     private func pick(_ option: String, from label: String, in window: NSWindow) throws {
         let element = try control("AXPopUpButton", after: label, in: window)
-        let popup = try XCTUnwrap(
-            element.object as? NSPopUpButton ?? (element.object as? NSCell)?.controlView as? NSPopUpButton
-        )
-        let index = popup.indexOfItem(withTitle: option)
-        XCTAssertGreaterThanOrEqual(index, 0, "\(label): \(popup.itemTitles)")
-        if index >= 0 { popup.menu?.performActionForItem(at: index) }
+        let chooser = MenuChooser(title: option)
+        element.press()
+        XCTAssertTrue(waitUntil { chooser.titles != nil }, "\(label): the menu did not open")
+        XCTAssertTrue(chooser.titles?.contains(option) == true, "\(label): \(chooser.titles ?? [])")
     }
 
     // MARK: - General
@@ -175,20 +173,20 @@ final class SettingsViewTests: XCTestCase {
             let titles = [model.localizer(.cancel), model.localizer(.clearConfirm)]
             for (title, remaining) in zip(titles, [1, 0]) {
                 try press(model.localizer(.clear), in: window)
-                XCTAssertTrue(waitUntil { window.attachedSheet != nil }, "no question")
+                // A sheet, a popover or a window of its own, depending on the macOS version.
+                var button: AccessibilityElement?
+                waitUntil(timeout: 10) {
+                    button = NSApp.windows.lazy.filter { $0.isVisible && $0 !== window }
+                        .compactMap { self.find(title, role: "AXButton", in: $0) }.first
+                    return button != nil
+                }
                 XCTAssertEqual(history.entries.count, 1)
-                let sheet = try XCTUnwrap(window.attachedSheet)
-                let button = Self.buttons(in: try XCTUnwrap(sheet.contentView)).first { $0.title == title }
-                try XCTUnwrap(button, "no button \(title)").performClick(nil)
-                XCTAssertTrue(waitUntil { window.attachedSheet == nil })
+                let windows = NSApp.windows.filter(\.isVisible).map { "\(type(of: $0)) \($0.title)" }
+                try XCTUnwrap(button, "no button \(title) in \(windows)").press()
                 XCTAssertTrue(waitUntil { self.history.entries.count == remaining }, title)
             }
             XCTAssertTrue(shows("Entries: 0", in: window))
         }
-    }
-
-    private static func buttons(in view: NSView) -> [NSButton] {
-        ((view as? NSButton).map { [$0] } ?? []) + view.subviews.flatMap { buttons(in: $0) }
     }
 
     // MARK: - Appearance
@@ -248,5 +246,34 @@ final class SettingsViewTests: XCTestCase {
             try press("Quit", in: window)
             XCTAssertTrue(waitUntil { self.openedHistory == 1 && self.quits == 1 })
         }
+    }
+}
+
+/// Chooses an item in the next menu that opens. Newer macOS versions fill the menu of a
+/// SwiftUI picker only then.
+@MainActor
+private final class MenuChooser: NSObject {
+    private let title: String
+    /// The titles in the menu, `nil` until it has opened.
+    private(set) var titles: [String]?
+
+    init(title: String) {
+        self.title = title
+        super.init()
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(menuOpened), name: NSMenu.didBeginTrackingNotification, object: nil
+        )
+    }
+
+    @objc private func menuOpened(_ notification: Notification) {
+        // The menu cannot be closed before its event loop runs.
+        perform(#selector(choose), with: notification.object, afterDelay: 0.05, inModes: [.eventTracking, .common])
+    }
+
+    @objc private func choose(in menu: NSMenu) {
+        titles = menu.items.map(\.title)
+        let index = menu.indexOfItem(withTitle: title)
+        if index >= 0 { menu.performActionForItem(at: index) }
+        menu.cancelTracking()
     }
 }
