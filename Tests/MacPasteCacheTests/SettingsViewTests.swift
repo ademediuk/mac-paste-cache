@@ -172,17 +172,26 @@ final class SettingsViewTests: XCTestCase {
         try withTab(.history) { window, model in
             let titles = [model.localizer(.cancel), model.localizer(.clearConfirm)]
             for (title, remaining) in zip(titles, [1, 0]) {
-                try press(model.localizer(.clear), in: window)
                 // A sheet, a popover or a window of its own, depending on the macOS version.
-                var button: AccessibilityElement?
-                waitUntil(timeout: 10) {
-                    button = NSApp.windows.lazy.filter { $0.isVisible && $0 !== window }
-                        .compactMap { self.find(title, role: "AXButton", in: $0) }.first
-                    return button != nil
+                var question: (window: NSWindow, button: AccessibilityElement)?
+                // Pressed again if nothing opens: SwiftUI ignores a press until it has
+                // finished closing the previous question.
+                for _ in 0..<10 where question == nil {
+                    try press(model.localizer(.clear), in: window)
+                    waitUntil(timeout: 1) {
+                        for other in NSApp.windows where other.isVisible && other !== window {
+                            if let button = self.find(title, role: "AXButton", in: other) {
+                                question = (other, button)
+                            }
+                        }
+                        return question != nil
+                    }
                 }
                 XCTAssertEqual(history.entries.count, 1)
                 let windows = NSApp.windows.filter(\.isVisible).map { "\(type(of: $0)) \($0.title)" }
-                try XCTUnwrap(button, "no button \(title) in \(windows)").press()
+                let (dialog, button) = try XCTUnwrap(question, "no button \(title) in \(windows)")
+                button.press()
+                XCTAssertTrue(waitUntil { !dialog.isVisible }, "\(title) does not close the question")
                 XCTAssertTrue(waitUntil { self.history.entries.count == remaining }, title)
             }
             XCTAssertTrue(shows("Entries: 0", in: window))
