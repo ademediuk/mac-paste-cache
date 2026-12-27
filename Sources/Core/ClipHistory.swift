@@ -30,7 +30,6 @@ public struct ClipHistory: Sendable, Equatable {
         trim()
     }
 
-    /// Removes everything except pinned entries and open tasks.
     public mutating func clear() {
         entries.removeAll { !$0.isProtected }
     }

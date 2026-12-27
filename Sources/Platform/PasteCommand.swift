@@ -2,10 +2,18 @@ import AppKit
 import ApplicationServices
 import Carbon.HIToolbox
 
+@MainActor
+public protocol PasteCommanding: AnyObject {
+    var isAllowed: Bool { get }
+    func requestAccess()
+    func openSystemSettings()
+    func send()
+}
+
 /// Presses ⌘V for the user in the app that has the keyboard focus.
 /// macOS allows this only with the Accessibility permission.
 @MainActor
-public final class PasteCommand {
+public final class PasteCommand: PasteCommanding {
     /// The window behind the panel needs a moment to get the keyboard back.
     private static let focusDelay: TimeInterval = 0.1
 

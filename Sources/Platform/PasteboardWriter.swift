@@ -2,7 +2,6 @@ import AppKit
 import Core
 import OSLog
 
-/// Puts a chosen entry on the pasteboard as plain text.
 @MainActor
 public final class PasteboardWriter: ClipboardWriting {
     private let pasteboard: NSPasteboard

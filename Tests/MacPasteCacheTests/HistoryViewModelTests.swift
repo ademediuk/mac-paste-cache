@@ -4,17 +4,7 @@ import XCTest
 
 @MainActor
 final class HistoryViewModelTests: XCTestCase {
-    private final class Writer: ClipboardWriting {
-        var fails = false
-        var written: [String] = []
-
-        func write(_ text: String) throws {
-            if fails { throw ClipboardWriteError() }
-            written.append(text)
-        }
-    }
-
-    private let writer = Writer()
+    private let writer = FakeWriter()
 
     /// Entries are C, B, A from top to bottom.
     private func makeModel() -> HistoryViewModel {

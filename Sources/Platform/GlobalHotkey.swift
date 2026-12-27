@@ -8,10 +8,17 @@ public enum HotkeyError: Error, Equatable {
     case system(OSStatus)
 }
 
+@MainActor
+public protocol HotkeyRegistering: AnyObject {
+    /// On failure the previous registration is kept.
+    func register(_ hotkey: Hotkey) throws
+    func unregister()
+}
+
 /// A system-wide shortcut registered through Carbon, which still is the only
 /// public API for global hotkeys that needs no Accessibility permission.
 @MainActor
-public final class GlobalHotkey {
+public final class GlobalHotkey: HotkeyRegistering {
     /// Kept alive while the event handler is installed; the C callback reads it.
     private final class Context: Sendable {
         let id: UInt32
@@ -35,7 +42,6 @@ public final class GlobalHotkey {
         Self.nextID += 1
     }
 
-    /// Registers the shortcut. On failure the previous registration is kept.
     public func register(_ hotkey: Hotkey) throws {
         if hotKeyRef != nil, registered == hotkey { return }
         if Self.isSystemShortcut(hotkey) { throw HotkeyError.alreadyInUse }

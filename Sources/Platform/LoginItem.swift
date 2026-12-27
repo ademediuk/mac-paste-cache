@@ -1,13 +1,19 @@
 import Foundation
 import ServiceManagement
 
+@MainActor
+public protocol LoginItemControlling: AnyObject {
+    var status: LoginItem.Status { get }
+    func setEnabled(_ isEnabled: Bool) throws
+    func openSystemSettings()
+}
+
 /// Launch at login. Works only for the app bundle, not for `swift run`.
 @MainActor
-public final class LoginItem {
+public final class LoginItem: LoginItemControlling {
     public enum Status: Sendable, Equatable {
         case disabled
         case enabled
-        /// Registered, but the user has to allow it in System Settings.
         case requiresApproval
         case unavailable
     }

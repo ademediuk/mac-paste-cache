@@ -91,4 +91,12 @@ final class PanelLayoutTests: XCTestCase {
     func testCustomPlacementWithoutPositionIsCentered() {
         XCTAssertEqual(customFrame(nil, size: size), frame(.center))
     }
+
+    func testPositionOutsideScreenIsRejected() {
+        XCTAssertNotNil(PanelPosition(x: 0, y: 1))
+        for (x, y) in [(-0.1, 0.5), (0.5, 1.1), (.nan, 0.5)] {
+            XCTAssertNil(PanelPosition(x: x, y: y))
+        }
+        XCTAssertNil(PanelLayout.position(of: CGRect(origin: .zero, size: size), in: .zero))
+    }
 }

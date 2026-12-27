@@ -47,7 +47,6 @@ extension EnvironmentValues {
 }
 
 extension View {
-    /// Applies the given sizes and the chosen language with its writing direction.
     @MainActor
     func appearance(_ style: AppStyle, localizer: Localizer) -> some View {
         self
@@ -58,7 +57,6 @@ extension View {
     }
 }
 
-/// Small explanation under a setting.
 struct Hint: View {
     let text: String
 

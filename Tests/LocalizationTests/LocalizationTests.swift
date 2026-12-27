@@ -31,7 +31,7 @@ final class LocalizationTests: XCTestCase {
     }
 
     func testArgumentIsInserted() {
-        XCTAssertEqual(Localizer(language: .german)(.historyCount, "5"), "Einträge im Verlauf: 5")
+        XCTAssertEqual(Localizer(language: .german)(.historyCount, "5"), "Einträge: 5")
     }
 
     func testSystemLanguage() {

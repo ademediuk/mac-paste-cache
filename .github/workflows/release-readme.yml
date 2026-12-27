@@ -1,4 +1,4 @@
-name: README download link
+name: Release README
 
 # Files of a draft release are not public, so the link is updated only after a person
 # has published the release. Run it by hand if a release was deleted or a run failed.
@@ -11,14 +11,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: readme-download
+  group: release-readme
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      # Needed to push the changed README.
       contents: write
     steps:
       - uses: actions/checkout@v7
@@ -41,7 +40,7 @@ jobs:
               exit 1
             fi
           done
-          scripts/update-readme-download.sh "$GITHUB_REPOSITORY" "$version"
+          scripts/release-readme.sh "$GITHUB_REPOSITORY" "$version"
 
           if git diff --quiet -- README.md; then
             echo "The link is up to date."
@@ -50,6 +49,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update download link to $version" -- README.md
-          # main may have moved on since the checkout.
           git pull --rebase origin main
           git push origin HEAD:main

@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-/// Interface languages. Raw values are the names of the translation files.
+/// Raw values are the names of the translation files.
 public enum AppLanguage: String, CaseIterable, Sendable {
     case english = "en"
     case chineseSimplified = "zh-Hans"
@@ -24,7 +24,6 @@ public enum AppLanguage: String, CaseIterable, Sendable {
     case dutch = "nl"
     case thai = "th"
 
-    /// The language's own name, so that anyone can find theirs in the list.
     public var nativeName: String {
         switch self {
         case .english: return "English"
@@ -67,7 +66,6 @@ public enum PanelPlacement: String, CaseIterable, Sendable {
     case left, center, right
     case bottomLeft, bottom, bottomRight
     case pointer
-    /// Where the user dragged the panel, see `PanelPosition`.
     case custom
 }
 
@@ -77,7 +75,6 @@ public struct PanelPosition: Sendable, Equatable {
     public let x: Double
     public let y: Double
 
-    /// Returns `nil` for values outside 0...1.
     public init?(x: Double, y: Double) {
         guard (0...1).contains(x), (0...1).contains(y) else { return nil }
         self.x = x
@@ -85,13 +82,12 @@ public struct PanelPosition: Sendable, Equatable {
     }
 }
 
-/// Size and position of the history panel. Coordinates have their origin at the bottom left, as in AppKit.
+/// Coordinates have their origin at the bottom left, as in AppKit.
 public enum PanelLayout {
     public static let edgeMargin: CGFloat = 12
     /// Rows of space for the "history is empty" message, and the smallest panel.
     private static let minimumRows = 3
 
-    /// Height that shows up to `visibleItems` rows. A shorter history gives a shorter panel.
     public static func height(
         entryCount: Int,
         visibleItems: Int,
@@ -137,13 +133,11 @@ public enum PanelLayout {
         case .topLeft, .top, .topRight: y = area.maxY - height
         case .left, .center, .right, .custom: y = area.midY - height / 2
         case .bottomLeft, .bottom, .bottomRight: y = area.minY
-        // The panel hangs below the pointer.
         case .pointer: y = min(max(pointer.y - height, area.minY), area.maxY - height)
         }
         return CGRect(x: x.rounded(), y: y.rounded(), width: width, height: height)
     }
 
-    /// The position to save for a panel that was dragged to `frame`.
     public static func position(of frame: CGRect, in visibleFrame: CGRect) -> PanelPosition? {
         guard visibleFrame.width > 0, visibleFrame.height > 0 else { return nil }
         let frame = clamp(frame, to: visibleFrame)
@@ -153,7 +147,6 @@ public enum PanelLayout {
         )
     }
 
-    /// Moves and, if necessary, shrinks `frame` so that it is inside `area`.
     private static func clamp(_ frame: CGRect, to area: CGRect) -> CGRect {
         let width = min(frame.width, area.width)
         let height = min(frame.height, area.height)
@@ -163,7 +156,6 @@ public enum PanelLayout {
     }
 }
 
-/// Size and position of the settings window.
 public enum WindowLayout {
     /// Resizes `frame` to `size`, keeping its top left corner where possible. The
     /// result is always inside `visibleFrame`.

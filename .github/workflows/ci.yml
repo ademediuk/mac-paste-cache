@@ -1,4 +1,4 @@
-name: CI
+name: Build & Test
 
 on:
   push:
@@ -8,7 +8,6 @@ on:
 permissions:
   contents: read
 
-# A newer push makes the running check of the same branch pointless.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -30,10 +29,9 @@ jobs:
         run: |
           copy="$RUNNER_TEMP/README.md"
           cp README.md "$copy"
-          scripts/update-readme-download.sh owner/repo 1.2.3 "$copy"
+          scripts/release-readme.sh owner/repo 1.2.3 "$copy"
           grep -F "/owner/repo/releases/download/v1.2.3/MacPasteCache-1.2.3.dmg)" "$copy"
           cp "$copy" "$copy.first"
-          scripts/update-readme-download.sh owner/repo 1.2.3 "$copy"
+          scripts/release-readme.sh owner/repo 1.2.3 "$copy"
           cmp "$copy.first" "$copy"
-      # Finds packaging problems before a release does.
       - run: scripts/package.sh

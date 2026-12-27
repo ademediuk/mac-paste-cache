@@ -1,6 +1,5 @@
 import Foundation
 
-/// What the pasteboard held at one change: its type identifiers and its plain text.
 /// The text is `nil` if there is none or if the types forbid reading it.
 public struct ClipboardSnapshot: Sendable, Equatable {
     public var types: Set<String>
@@ -31,7 +30,6 @@ public enum CaptureDecision: Sendable, Equatable {
     case skip(SkipReason)
 }
 
-/// Decides whether a clipboard change goes into the history.
 public struct CapturePolicy: Sendable {
     /// Markers from the nspasteboard.org conventions, used by password managers
     /// and by apps that put temporary data on the pasteboard.
@@ -46,7 +44,6 @@ public struct CapturePolicy: Sendable {
         "net.antelle.keeweb",
     ]
 
-    /// Present when files are copied, e.g. in Finder.
     public static let fileTypes: Set<String> = ["public.file-url", "NSFilenamesPboardType"]
 
     public static let defaultMaxBytes = 1_048_576

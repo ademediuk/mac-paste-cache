@@ -2,7 +2,6 @@ import AppKit
 import Localization
 import SwiftUI
 
-/// Version details from Info.plist, which `scripts/build-app.sh` writes.
 struct AppInfo: Equatable {
     // Sections of the README. Download always links to the latest version.
     static let downloadURL = readme("download")

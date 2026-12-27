@@ -1,6 +1,6 @@
 name: Release
+run-name: Release ${{ github.ref_name }}
 
-# Pushing a tag such as v0.1.0 creates a draft release. A person publishes it.
 on:
   push:
     tags: ['v*']
@@ -17,7 +17,6 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     permissions:
-      # Needed to create the release.
       contents: write
     steps:
       - uses: actions/checkout@v7
@@ -26,7 +25,7 @@ jobs:
           fetch-depth: 0
       - run: swift test
       - name: Build the disk image
-        # build-app.sh rejects tags that are not vX.Y.Z.
+        # build.sh rejects tags that are not vX.Y.Z.
         run: APP_VERSION="${GITHUB_REF_NAME#v}" scripts/package.sh
       - name: Create the draft release
         env:

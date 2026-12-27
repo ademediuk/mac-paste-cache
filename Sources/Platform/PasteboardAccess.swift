@@ -1,8 +1,6 @@
 import AppKit
 import Core
 
-/// Reads the pasteboard into a `ClipboardSnapshot`.
-///
 /// Type identifiers are read first. If they mark the change as concealed or as
 /// files, the text is not read at all.
 ///
@@ -23,7 +21,7 @@ public enum PasteboardAccess {
         return pasteboard.value(forKey: name) as? Int
     }
 
-    /// Whether the user has forbidden reads for this app. Does not cause a prompt.
+    /// Does not cause a prompt.
     public static func isDenied(for pasteboard: NSPasteboard) -> Bool {
         behavior(of: pasteboard) == Behavior.alwaysDeny
     }

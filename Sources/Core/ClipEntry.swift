@@ -7,15 +7,12 @@ public enum TaskState: String, Sendable, Codable, CaseIterable {
     case done
 }
 
-/// One text item from the clipboard history.
 public struct ClipEntry: Identifiable, Equatable, Sendable {
     public let id: UUID
     public let content: String
     /// SHA-256 of the UTF-8 content, lowercase hex. Identifies duplicates.
     public let contentHash: String
-    /// Size of the UTF-8 content.
     public let byteCount: Int
-    /// Time of the latest copy of this content.
     public var copiedAt: Date
     public var isPinned: Bool
     public var taskState: TaskState

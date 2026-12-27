@@ -8,7 +8,6 @@ enum KeyboardLayout {
         (0..<128).first { self.character(for: $0, carbonModifiers: cmdKey) == character }
     }
 
-    /// The uppercase character of a key.
     static func character(for keyCode: UInt32, carbonModifiers: Int = 0) -> String? {
         guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
               let property = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData)

@@ -2,7 +2,7 @@
 # Builds the universal app and packs it into a disk image for distribution:
 #   build/release/MacPasteCache-<version>.dmg and its .sha256 file.
 #
-# SIGN_IDENTITY   "Developer ID Application: ..." certificate, see build-app.sh.
+# SIGN_IDENTITY   "Developer ID Application: ..." certificate, see build.sh.
 # NOTARY_PROFILE  profile saved with "xcrun notarytool store-credentials". If set,
 #                 the image is notarized by Apple. This uploads it to Apple.
 # Without them macOS blocks the first start on other Macs until the user allows it.
@@ -27,7 +27,7 @@ OUTPUT="build/release"
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/macpastecache.XXXXXX")"
 trap 'rm -rf "$STAGE"' EXIT
 
-scripts/build-app.sh --universal --output "$STAGE"
+scripts/build.sh --universal --output "$STAGE"
 APP="$STAGE/Mac Paste Cache.app"
 
 lipo "$APP/Contents/MacOS/MacPasteCache" -verify_arch arm64 x86_64 \
@@ -42,7 +42,6 @@ VERSION="$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.pl
 NAME="MacPasteCache-$VERSION.dmg"
 DMG="$OUTPUT/$NAME"
 
-# The user drags the app onto this link to install it.
 ln -s /Applications "$STAGE/Applications"
 
 mkdir -p "$OUTPUT"

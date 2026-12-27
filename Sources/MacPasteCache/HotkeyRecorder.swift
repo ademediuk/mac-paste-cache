@@ -4,7 +4,6 @@ import Core
 import Platform
 import SwiftUI
 
-/// A button that shows the shortcut and records a new one after a click.
 struct HotkeyRecorder: View {
     @ObservedObject var model: SettingsModel
     @State private var eventMonitor: Any?

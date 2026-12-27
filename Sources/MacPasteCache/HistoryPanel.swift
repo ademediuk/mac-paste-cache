@@ -37,7 +37,6 @@ final class HistoryPanel: NSPanel {
         )
         isFloatingPanel = true
         level = .popUpMenu
-        // Shown on the active Space, including over full-screen apps.
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .transient, .ignoresCycle]
         becomesKeyOnlyIfNeeded = false
         hidesOnDeactivate = false
@@ -155,7 +154,7 @@ final class HistoryPanel: NSPanel {
         super.sendEvent(mouseUp)
     }
 
-    /// Saves the new place. Returns false if the panel was not dragged.
+    /// Returns false if the panel was not dragged.
     private func finishDrag() -> Bool {
         defer { drag = nil }
         guard drag?.isMoving == true else { return false }
@@ -190,7 +189,6 @@ final class HistoryPanel: NSPanel {
         return true
     }
 
-    /// Places the panel on the screen with the mouse pointer, as chosen in settings.
     private func updateFrame(entryCount: Int) {
         guard let origin else { return }
         let style = AppStyle(settings.settings.fontSize)

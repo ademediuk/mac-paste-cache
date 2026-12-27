@@ -7,10 +7,9 @@ final class HistoryViewModel: ObservableObject {
     /// An id and not a position, because new entries shift the positions.
     @Published private(set) var selectedID: ClipEntry.ID?
     @Published private(set) var writeFailed = false
-    /// Number of times the panel was opened.
     @Published private(set) var session = 0
 
-    /// Called after an entry was put on the clipboard; the panel closes itself.
+    /// Called after an entry was put on the clipboard.
     var onFinish: (() -> Void)?
 
     private var history: ClipHistory
@@ -55,7 +54,6 @@ final class HistoryViewModel: ObservableObject {
         entries.firstIndex { $0.id == selectedID }
     }
 
-    /// Called each time the panel opens: it starts at the newest entry.
     func beginSession() {
         selectedID = entries.first?.id
         writeFailed = false
@@ -83,8 +81,8 @@ final class HistoryViewModel: ObservableObject {
         }
     }
 
-    /// Takes over the changed history. The selection stays on the same entry; if that
-    /// entry is gone, it moves to the one now in its place.
+    /// The selection stays on the same entry; if that entry is gone, it moves to the one
+    /// now in its place.
     private func refresh() {
         let oldIndex = selectedIndex ?? 0
         entries = history.entries

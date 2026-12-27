@@ -12,7 +12,7 @@ APP="build/Mac Paste Cache.app"
 PROCESS="MacPasteCache"
 
 case "${1:-}" in
-    "") scripts/build-app.sh ;;
+    "") scripts/build.sh ;;
     --no-build)
         if [[ ! -d "$APP" ]]; then
             echo "The app has not been built yet. Run scripts/run.sh without --no-build." >&2

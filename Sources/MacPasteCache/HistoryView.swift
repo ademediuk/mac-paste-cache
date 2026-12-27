@@ -88,7 +88,7 @@ struct EntryRow: View {
         .help(String(entry.content.prefix(500)))
     }
 
-    /// The start of the text on one line. Long texts are cut before layout.
+    /// Long texts are cut before layout.
     static func preview(of content: String) -> String {
         content
             .drop(while: \.isWhitespace)

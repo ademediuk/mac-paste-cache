@@ -63,7 +63,6 @@ struct AppearanceSettingsView: View {
     }
 }
 
-/// A miniature screen with nine places for the panel, and a button for the mouse pointer.
 /// A place chosen by dragging the panel is only shown, it cannot be set here.
 private struct PlacementPicker: View {
     @Environment(\.localizer) private var text

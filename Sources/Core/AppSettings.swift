@@ -15,14 +15,13 @@ public struct AppSettings: Sendable, Equatable {
     }
     public var isCapturePaused: Bool
     public var showsWindowAtLaunch: Bool
+    public var confirmsQuit: Bool
     /// `nil` follows the system language.
     public var language: AppLanguage?
     public var theme: AppTheme
     public var fontSize: AppFontSize
     public var panelPlacement: PanelPlacement
-    /// Used with `PanelPlacement.custom`.
     public var panelPosition: PanelPosition?
-    /// Rows the history panel shows without scrolling.
     public var visibleItemCount: Int {
         didSet { visibleItemCount = visibleItemCount.clamped(to: Self.visibleItemRange) }
     }
@@ -33,10 +32,11 @@ public struct AppSettings: Sendable, Equatable {
         maxEntryBytes: Int = CapturePolicy.defaultMaxBytes,
         isCapturePaused: Bool = false,
         showsWindowAtLaunch: Bool = true,
+        confirmsQuit: Bool = true,
         language: AppLanguage? = nil,
         theme: AppTheme = .system,
         fontSize: AppFontSize = .medium,
-        panelPlacement: PanelPlacement = .center,
+        panelPlacement: PanelPlacement = .pointer,
         panelPosition: PanelPosition? = nil,
         visibleItemCount: Int = 10
     ) {
@@ -45,6 +45,7 @@ public struct AppSettings: Sendable, Equatable {
         self.maxEntryBytes = maxEntryBytes.clamped(to: Self.entrySizeRange)
         self.isCapturePaused = isCapturePaused
         self.showsWindowAtLaunch = showsWindowAtLaunch
+        self.confirmsQuit = confirmsQuit
         self.language = language
         self.theme = theme
         self.fontSize = fontSize
@@ -54,7 +55,6 @@ public struct AppSettings: Sendable, Equatable {
     }
 }
 
-/// Keeps settings in `UserDefaults`. Missing or invalid values fall back to defaults.
 @MainActor
 public final class SettingsStore {
     private enum Key {
@@ -64,6 +64,7 @@ public final class SettingsStore {
         static let maxEntryBytes = "maxEntryBytes"
         static let isCapturePaused = "isCapturePaused"
         static let showsWindowAtLaunch = "showsWindowAtLaunch"
+        static let confirmsQuit = "confirmsQuit"
         static let language = "language"
         static let theme = "theme"
         static let fontSize = "fontSize"
@@ -87,6 +88,7 @@ public final class SettingsStore {
             maxEntryBytes: value(Key.maxEntryBytes) ?? fallback.maxEntryBytes,
             isCapturePaused: value(Key.isCapturePaused) ?? fallback.isCapturePaused,
             showsWindowAtLaunch: value(Key.showsWindowAtLaunch) ?? fallback.showsWindowAtLaunch,
+            confirmsQuit: value(Key.confirmsQuit) ?? fallback.confirmsQuit,
             language: choice(Key.language),
             theme: choice(Key.theme) ?? fallback.theme,
             fontSize: choice(Key.fontSize) ?? fallback.fontSize,
@@ -103,6 +105,7 @@ public final class SettingsStore {
         defaults.set(settings.maxEntryBytes, forKey: Key.maxEntryBytes)
         defaults.set(settings.isCapturePaused, forKey: Key.isCapturePaused)
         defaults.set(settings.showsWindowAtLaunch, forKey: Key.showsWindowAtLaunch)
+        defaults.set(settings.confirmsQuit, forKey: Key.confirmsQuit)
         // A nil value removes the key. The same goes for the panel position.
         defaults.set(settings.language?.rawValue, forKey: Key.language)
         defaults.set(settings.theme.rawValue, forKey: Key.theme)

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Builds "Mac Paste Cache.app".
 #
-# Usage: scripts/build-app.sh [--universal] [--output <folder>]
+# Usage: scripts/build.sh [--universal] [--output <folder>]
 #   --universal  for Intel and Apple Silicon; the default is this Mac's chip only
 #   --output     where to put the app; the default is "build"
 #
@@ -45,7 +45,7 @@ while (( $# > 0 )); do
             shift
             ;;
         *)
-            echo "Usage: scripts/build-app.sh [--universal] [--output <folder>]" >&2
+            echo "Usage: scripts/build.sh [--universal] [--output <folder>]" >&2
             exit 2
             ;;
     esac

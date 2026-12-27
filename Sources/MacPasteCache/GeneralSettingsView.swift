@@ -1,7 +1,6 @@
 import Core
 import SwiftUI
 
-/// The "General" tab: saving, the keyboard shortcut and startup.
 struct GeneralSettingsView: View {
     @ObservedObject var model: SettingsModel
 

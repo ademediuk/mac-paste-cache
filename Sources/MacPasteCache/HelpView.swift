@@ -1,7 +1,6 @@
 import Localization
 import SwiftUI
 
-/// The built-in guide. It describes only what the app already does.
 struct HelpView: View {
     @Environment(\.localizer) private var text
     @Environment(\.appStyle) private var style

@@ -1,16 +1,16 @@
 #!/bin/bash
 # Puts the download link of a published version into README.md, between the
 # "download:start" and "download:end" markers. Changes nothing else.
-# .github/workflows/readme-download.yml runs it after each release.
+# .github/workflows/release-readme.yml runs it after each release.
 #
-# Usage: scripts/update-readme-download.sh <owner/repo> <version> [<readme>]
-#   e.g. scripts/update-readme-download.sh someone/mac-paste-cache 0.1.0
+# Usage: scripts/release-readme.sh <owner/repo> <version> [<readme>]
+#   e.g. scripts/release-readme.sh someone/mac-paste-cache 0.1.0
 set -euo pipefail
 
 fail() { echo "Error: $*" >&2; exit 1; }
 
 if (( $# < 2 || $# > 3 )); then
-    echo "Usage: scripts/update-readme-download.sh <owner/repo> <version> [<readme>]" >&2
+    echo "Usage: scripts/release-readme.sh <owner/repo> <version> [<readme>]" >&2
     exit 2
 fi
 

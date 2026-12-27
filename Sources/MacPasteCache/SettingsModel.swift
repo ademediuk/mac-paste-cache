@@ -11,19 +11,15 @@ enum HotkeyProblem: Equatable {
     case failed(Hotkey)
 }
 
-/// State of the settings window. Saves each change and passes it on to the running app.
 @MainActor
 final class SettingsModel: ObservableObject {
     @Published private(set) var settings: AppSettings
     @Published private(set) var localizer: Localizer
     @Published private(set) var hotkeyProblem: HotkeyProblem?
     @Published private(set) var isRecordingHotkey = false
-    /// macOS does not let the app read the clipboard, so nothing can be saved.
     @Published private(set) var isClipboardAccessDenied = false
-    /// Without permission the user has to press ⌘V after choosing an entry.
     @Published private(set) var isPasteAllowed: Bool
     @Published private(set) var loginItemStatus: LoginItem.Status
-    /// The system's description of the last failure.
     @Published private(set) var loginItemError: String?
 
     /// Called after settings other than the hotkey have changed.
@@ -31,11 +27,16 @@ final class SettingsModel: ObservableObject {
 
     private let logger = Logger(subsystem: "dev.macpastecache.app", category: "Settings")
     private let store: SettingsStore
-    private let globalHotkey: GlobalHotkey
-    private let loginItem: LoginItem
-    private let pasteCommand: PasteCommand
+    private let globalHotkey: HotkeyRegistering
+    private let loginItem: LoginItemControlling
+    private let pasteCommand: PasteCommanding
 
-    init(store: SettingsStore, globalHotkey: GlobalHotkey, loginItem: LoginItem, pasteCommand: PasteCommand) {
+    init(
+        store: SettingsStore,
+        globalHotkey: HotkeyRegistering,
+        loginItem: LoginItemControlling,
+        pasteCommand: PasteCommanding
+    ) {
         self.store = store
         self.globalHotkey = globalHotkey
         self.loginItem = loginItem
@@ -64,7 +65,6 @@ final class SettingsModel: ObservableObject {
         )
     }
 
-    /// Remembers where the user dragged the history panel.
     func savePanelPosition(_ position: PanelPosition) {
         update(\.panelPosition, to: position)
         update(\.panelPlacement, to: .custom)
@@ -76,7 +76,6 @@ final class SettingsModel: ObservableObject {
 
     // MARK: - Pasting
 
-    /// Pastes the clipboard into the user's window, or asks for the permission to do so.
     func paste() {
         refreshPasteAccess()
         if isPasteAllowed { pasteCommand.send() } else { pasteCommand.requestAccess() }
@@ -111,7 +110,6 @@ final class SettingsModel: ObservableObject {
         return localizer.language.isRightToLeft ? "\u{2066}\(name)\u{2069}" : name
     }
 
-    /// Registers the saved shortcut. Returns false if it could not be registered.
     @discardableResult
     func activateHotkey() -> Bool {
         do {
@@ -137,7 +135,7 @@ final class SettingsModel: ObservableObject {
         activateHotkey()
     }
 
-    /// Switches to a new shortcut and ends recording. If it cannot be used, the previous one stays.
+    /// If the new shortcut cannot be used, the previous one stays.
     func changeHotkey(to hotkey: Hotkey) {
         isRecordingHotkey = false
         guard hotkey.isAllowed else {

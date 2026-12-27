@@ -3,9 +3,11 @@ import XCTest
 
 @MainActor
 final class AppSettingsTests: XCTestCase {
-    private func withDefaults(_ body: (UserDefaults) -> Void) throws {
-        let suite = "MacPasteCacheTests-\(UUID().uuidString)"
+    /// macOS keeps an empty preferences file for each suite, so the names must not be random.
+    private func withDefaults(test: String = #function, _ body: (UserDefaults) -> Void) throws {
+        let suite = "MacPasteCacheTests-\(test.dropLast(2))"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defaults.removePersistentDomain(forName: suite)
         defer { defaults.removePersistentDomain(forName: suite) }
         body(defaults)
     }
@@ -24,6 +26,7 @@ final class AppSettingsTests: XCTestCase {
                 maxEntryBytes: 10_240,
                 isCapturePaused: true,
                 showsWindowAtLaunch: false,
+                confirmsQuit: false,
                 language: .arabic,
                 theme: .dark,
                 fontSize: .large,
@@ -58,6 +61,15 @@ final class AppSettingsTests: XCTestCase {
         }
     }
 
+    func testPanelOpensAtPointerUnlessAnotherPlaceWasSaved() throws {
+        try withDefaults { defaults in
+            let store = SettingsStore(defaults: defaults)
+            XCTAssertEqual(store.load().panelPlacement, .pointer)
+            store.save(AppSettings(panelPlacement: .center))
+            XCTAssertEqual(store.load().panelPlacement, .center)
+        }
+    }
+
     func testInvalidPanelPositionIsIgnored() throws {
         try withDefaults { defaults in
             defaults.set(1.5, forKey: "panelPositionX")
@@ -78,7 +90,7 @@ final class AppSettingsTests: XCTestCase {
 
     /// Guards the memory-only history: a new key here needs a deliberate decision.
     func testOnlySettingsAreStored() throws {
-        let suite = "MacPasteCacheTests-\(UUID().uuidString)"
+        let suite = "MacPasteCacheTests-testOnlySettingsAreStored"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         SettingsStore(defaults: defaults).save(AppSettings(
@@ -87,7 +99,7 @@ final class AppSettingsTests: XCTestCase {
         ))
         XCTAssertEqual(Set((defaults.persistentDomain(forName: suite) ?? [:]).keys), [
             "hotkeyCode", "hotkeyModifiers", "historyLimit", "maxEntryBytes", "isCapturePaused",
-            "showsWindowAtLaunch", "language", "theme", "fontSize", "panelPlacement", "visibleItemCount",
+            "showsWindowAtLaunch", "confirmsQuit", "language", "theme", "fontSize", "panelPlacement", "visibleItemCount",
             "panelPositionX", "panelPositionY",
         ])
     }
@@ -113,5 +125,28 @@ final class AppSettingsTests: XCTestCase {
 
     func testModifierSymbolsUseMenuOrder() {
         XCTAssertEqual(HotkeyModifiers([.command, .shift, .option, .control]).symbols, "⌃⌥⇧⌘")
+    }
+
+    func testSizesAreClampedOnChange() {
+        var settings = AppSettings()
+        settings.maxEntryBytes = 0
+        XCTAssertEqual(settings.maxEntryBytes, AppSettings.entrySizeRange.lowerBound)
+        settings.maxEntryBytes = .max
+        XCTAssertEqual(settings.maxEntryBytes, AppSettings.entrySizeRange.upperBound)
+        settings.visibleItemCount = 0
+        XCTAssertEqual(settings.visibleItemCount, 3)
+        settings.visibleItemCount = 100
+        XCTAssertEqual(settings.visibleItemCount, 20)
+    }
+
+    func testLanguageNames() throws {
+        XCTAssertEqual(Set(AppLanguage.allCases.map(\.nativeName)).count, AppLanguage.allCases.count)
+        for language in AppLanguage.allCases {
+            let expected = Locale(identifier: language.rawValue).localizedString(forIdentifier: language.rawValue)
+            // Only the start: macOS writes some names differently, e.g. "中文（简体）".
+            let start = String(try XCTUnwrap(expected).prefix(2)).lowercased()
+            XCTAssertTrue(language.nativeName.lowercased().contains(start), language.rawValue)
+        }
+        XCTAssertEqual(AppLanguage.allCases.filter(\.isRightToLeft), [.arabic])
     }
 }

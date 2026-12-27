@@ -18,8 +18,8 @@
     <rect x="116" y="158" width="34" height="32" rx="7"/>
     <rect x="364" y="30" width="280" height="160" rx="10"/>
   </g>
-  <!-- Command, Shift and V are drawn because some systems have no font with these symbols. -->
-  <path d="M50 171h6v6h-6zM50 171h-2.5a2.5 2.5 0 1 1 2.5-2.5zM56 171v-2.5a2.5 2.5 0 1 1 2.5 2.5zM56 177h2.5a2.5 2.5 0 1 1-2.5 2.5zM50 177v2.5a2.5 2.5 0 1 1-2.5-2.5zM93 167l-7 7h4v6h6v-6h4zM128 168l5 12 5-12" fill="none" stroke="#0040DD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Shift, Command and V are drawn because some systems have no font with these symbols. -->
+  <path d="M90 171h6v6h-6zM90 171h-2.5a2.5 2.5 0 1 1 2.5-2.5zM96 171v-2.5a2.5 2.5 0 1 1 2.5 2.5zM96 177h2.5a2.5 2.5 0 1 1-2.5 2.5zM90 177v2.5a2.5 2.5 0 1 1-2.5-2.5zM53 167l-7 7h4v6h6v-6h4zM128 168l5 12 5-12" fill="none" stroke="#0040DD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
   <!-- The history panel, with the sizes from AppStyle and HistoryView. -->
   <rect x="370" y="36" width="268" height="28" rx="6" fill="#1C78F5"/>
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">

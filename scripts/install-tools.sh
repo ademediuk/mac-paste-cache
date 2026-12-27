@@ -9,7 +9,7 @@
 # Without a path the newest Command_Line_Tools_for_Xcode_15.0-15.2 image in ~/Downloads is used.
 #
 # Usage:
-#   scripts/install-command-line-tools.sh [--check] [path/to/Command_Line_Tools_for_Xcode_15.1.dmg]
+#   scripts/install-tools.sh [--check] [path/to/Command_Line_Tools_for_Xcode_15.1.dmg]
 #   --check  verify the system and the image, install nothing.
 set -euo pipefail
 

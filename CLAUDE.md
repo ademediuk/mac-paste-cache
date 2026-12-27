@@ -21,11 +21,13 @@ See `README.md` for features and usage.
 
 - `swift build --build-tests`: must finish without warnings.
 - `swift test`: must pass before work is reported as done.
-- `scripts/build-app.sh`: builds and signs `build/Mac Paste Cache.app`.
+- `scripts/build.sh`: builds and signs `build/Mac Paste Cache.app`.
 - `scripts/run.sh`: builds and starts the app. It quits a running copy.
 - `scripts/package.sh`: builds the universal app and packs it into `build/release/MacPasteCache-<version>.dmg`. The version comes from `APP_VERSION` or the latest `v*` git tag.
+- `scripts/release-readme.sh`: puts the download link of a published version into `README.md`. GitHub runs it.
+- `scripts/install-tools.sh`: installs Apple's Command Line Tools on macOS 13. Run by the user.
 
-CI (`.github/workflows`): `ci.yml` tests and packages every push to `main` and every pull request; `release.yml` turns a pushed `vX.Y.Z` tag into a draft release.
+CI (`.github/workflows`): `ci.yml` tests and packages every push to `main` and every pull request; `release.yml` turns a pushed `vX.Y.Z` tag into a draft release; `release-readme.yml` updates the download link in `main` after a release is published, so pull before the next push.
 
 ## Done means
 
@@ -39,10 +41,10 @@ CI (`.github/workflows`): `ci.yml` tests and packages every push to `main` and e
 ## Architecture
 
 - `Core`: history, capture rules, settings, layout math. No AppKit, no Carbon.
-- `Platform`: system APIs (pasteboard, global hotkey, login item).
+- `Platform`: system APIs (pasteboard, pasting, global hotkey, login item).
 - `Localization`: interface texts, one JSON file per language.
-- `MacPasteCache`: windows, menus and view models. `AppDelegate` creates all parts and passes them through initializers; no singletons.
-- `Resources`: only the icon files the app really uses.
+- `MacPasteCache`: windows, menus and view models. `AppDelegate` creates all parts and passes them through initializers; no singletons. The system parts come from `SystemServices`, which tests replace.
+- `Resources`: only the icon files the app really uses. `Resources/Branding` has images for the README, they are not packaged.
 - UI and `NSPasteboard` code runs on `@MainActor`.
 
 ## Rules
@@ -58,9 +60,11 @@ CI (`.github/workflows`): `ci.yml` tests and packages every push to `main` and e
 ## Product decisions
 
 - The font size setting affects the history panel only. The settings window has a fixed size.
-- ⌘V stays with the system. Taking it over would break pasting everywhere unless the app pastes by itself, which needs the Accessibility permission.
-- Pasting is manual for now: Enter copies the entry, the user presses ⌘V.
-- Planned, but only on request: automatic pasting, choosing entries with digits, search, pinning and deleting entries, tasks, a list of excluded apps.
+- ⌘V stays with the system. Taking it over would break ordinary pasting everywhere.
+- Enter copies the entry and presses ⌘V for the user, which needs the Accessibility permission. Without it the entry is only copied and the user presses ⌘V.
+- The default shortcut is ⇧⌘V. Modifiers are written in the macOS order ⌃⌥⇧⌘, in the app and in the documents.
+- The quit confirmation is turned off only by "Do not ask again" in its dialog. The settings have no switch for it.
+- Planned, but only on request: choosing entries with digits, search, pinning and deleting entries, tasks, a list of excluded apps.
 - Out of scope: images and files, sync, the App Store.
 
 ## Environment

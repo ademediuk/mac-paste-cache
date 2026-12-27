@@ -5,48 +5,57 @@ import OSLog
 import Platform
 import SwiftUI
 
-/// Builds the object graph and owns it for the app's lifetime.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let logger = Logger(subsystem: "dev.macpastecache.app", category: "App")
 
-    private var monitor: ClipboardMonitoring?
-    private var viewModel: HistoryViewModel?
-    private var panel: HistoryPanel?
-    private var hotkey: GlobalHotkey?
-    private var settingsModel: SettingsModel?
-    private var settingsWindow: NSWindow?
-    private var statusItem: NSStatusItem?
+    private let system: SystemServices
+    private var hotkey: HotkeyRegistering?
+    private var quitCommand: QuitCommand?
     private var isMonitoring = false
+    private(set) var viewModel: HistoryViewModel?
+    private(set) var panel: HistoryPanel?
+    private(set) var settingsModel: SettingsModel?
+    private(set) var settingsWindow: NSWindow?
+    private(set) var statusItem: NSStatusItem?
+
+    init(system: SystemServices) {
+        self.system = system
+        super.init()
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let pasteboard = NSPasteboard.general
-
-        let viewModel = HistoryViewModel(writer: PasteboardWriter(pasteboard: pasteboard))
-        let hotkey = GlobalHotkey { [weak self] in
+        let viewModel = HistoryViewModel(writer: system.writer)
+        let hotkey = system.makeHotkey { [weak self] in
+            // Behind the quit dialog the panel would not react to clicks or keys.
+            guard NSApp.modalWindow == nil else { return }
             self?.panel?.toggle()
         }
         let settingsModel = SettingsModel(
-            store: SettingsStore(defaults: .standard),
+            store: SettingsStore(defaults: system.defaults),
             globalHotkey: hotkey,
-            loginItem: LoginItem(),
-            pasteCommand: PasteCommand()
+            loginItem: system.loginItem,
+            pasteCommand: system.pasteCommand
         )
         settingsModel.onChange = { [weak self] settings in
             self?.apply(settings)
         }
         let panel = HistoryPanel(model: viewModel, settings: settingsModel)
-        viewModel.onFinish = { [weak panel, weak settingsModel] in
+        viewModel.onFinish = { [weak panel, weak settingsModel, system] in
             panel?.dismiss()
             // While the app is active, its own settings window would get the ⌘V.
-            if !NSApp.isActive { settingsModel?.paste() }
+            if !system.isAppActive() { settingsModel?.paste() }
         }
 
         self.viewModel = viewModel
         self.panel = panel
-        self.monitor = PasteboardMonitor(pasteboard: pasteboard)
         self.hotkey = hotkey
         self.settingsModel = settingsModel
+        self.quitCommand = QuitCommand(
+            settings: settingsModel,
+            ask: system.askToQuit,
+            terminate: system.terminate
+        )
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         apply(settingsModel.settings)
@@ -59,7 +68,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// Opening the app again while it runs brings up the window.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showSettings()
         return false
@@ -70,7 +78,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
-        monitor?.stop()
+        system.monitor.stop()
         hotkey?.unregister()
     }
 
@@ -91,15 +99,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard shouldMonitor != isMonitoring else { return }
         isMonitoring = shouldMonitor
         if shouldMonitor {
-            monitor?.start { [weak self] snapshot in self?.handle(snapshot) }
+            system.monitor.start { [weak self] snapshot in self?.handle(snapshot) }
         } else {
-            monitor?.stop()
+            system.monitor.stop()
         }
     }
 
     /// Only turns the warning on. A successful read is the proof that it can go.
     private func warnIfClipboardIsBlocked() {
-        if PasteboardAccess.isDenied(for: .general) {
+        if system.isClipboardDenied() {
             settingsModel?.setClipboardAccessDenied(true)
         }
     }
@@ -120,7 +128,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     // MARK: - Menus
 
-    /// Rebuilds the menus, since every text depends on the chosen language.
     private func updateMenus(isPaused: Bool) {
         guard let text = settingsModel?.localizer else { return }
         let direction: NSUserInterfaceLayoutDirection = text.language.isRightToLeft ? .rightToLeft : .leftToRight
@@ -157,7 +164,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// The packaged app has its own icon in Contents/Resources, `swift run` does not.
     private static let menuBarIcon: NSImage? = {
         guard let icon = NSImage(named: "MenuBarIcon") else { return symbol("doc.on.clipboard") }
-        // Drawn in the color of the menu bar.
         icon.isTemplate = true
         icon.accessibilityDescription = "Mac Paste Cache"
         return icon
@@ -176,6 +182,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - Actions
 
     @objc private func showHistory() {
+        guard NSApp.modalWindow == nil else { return }
         panel?.show()
     }
 
@@ -197,11 +204,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         settingsModel.refreshLoginItem()
         settingsModel.refreshPasteAccess()
-        NSApp.activate(ignoringOtherApps: true)
+        system.activateApp()
         settingsWindow?.makeKeyAndOrderFront(nil)
     }
 
     @objc private func quit() {
-        NSApp.terminate(nil)
+        quitCommand?.run()
     }
 }

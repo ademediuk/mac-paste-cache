@@ -1,38 +1,17 @@
 import AppKit
 import Core
 @testable import MacPasteCache
-import Platform
 import XCTest
 
 /// Sends mouse events to a real panel. The user's pointer is not moved.
 @MainActor
 final class HistoryPanelDragTests: XCTestCase {
-    private final class Writer: ClipboardWriting {
-        var written: [String] = []
-        func write(_ text: String) throws { written.append(text) }
-    }
-
-    /// Keeps values in memory, so that the test leaves no preferences file.
-    private final class MemoryDefaults: UserDefaults {
-        private var values: [String: Any] = [:]
-        override func object(forKey key: String) -> Any? { values[key] }
-        override func string(forKey key: String) -> String? { values[key] as? String }
-        override func set(_ value: Any?, forKey key: String) { values[key] = value }
-        override func set(_ value: Int, forKey key: String) { values[key] = value }
-        override func set(_ value: Bool, forKey key: String) { values[key] = value }
-    }
-
-    private let writer = Writer()
+    private let writer = FakeWriter()
     private var pointer = CGPoint.zero
 
     private func makePanel() throws -> (HistoryPanel, SettingsModel) {
         NSApplication.shared.setActivationPolicy(.accessory)
-        let settings = SettingsModel(
-            store: SettingsStore(defaults: try XCTUnwrap(MemoryDefaults(suiteName: "MacPasteCacheTests-memory"))),
-            globalHotkey: GlobalHotkey {},
-            loginItem: LoginItem(),
-            pasteCommand: PasteCommand()
-        )
+        let settings = try SettingsModel.inMemory()
         let model = HistoryViewModel(writer: writer)
         for index in 0..<5 { model.record("Entry \(index)") }
         let panel = HistoryPanel(model: model, settings: settings)
@@ -98,7 +77,7 @@ final class HistoryPanelDragTests: XCTestCase {
 
         XCTAssertEqual(writer.written, ["Entry 2"])
         XCTAssertEqual(panel.frame, before)
-        XCTAssertEqual(settings.settings.panelPlacement, .center)
+        XCTAssertEqual(settings.settings.panelPlacement, AppSettings().panelPlacement)
     }
 
     private final class QuitTarget: NSObject {
