@@ -7,9 +7,9 @@ The history is kept in memory only and is erased when you quit.
 ## Download
 
 <!-- download:start -->
-**[Download Mac Paste Cache 0.3.0](https://github.com/ademediuk/mac-paste-cache/releases/download/v0.3.0/MacPasteCache-0.3.0.dmg)** (macOS 13 or later, Intel and Apple Silicon)
+**[Download Mac Paste Cache 1.0.0](https://github.com/ademediuk/mac-paste-cache/releases/download/v1.0.0/MacPasteCache-1.0.0.dmg)** (macOS 13 or later, Intel and Apple Silicon)
 
-[Release notes](https://github.com/ademediuk/mac-paste-cache/releases/tag/v0.3.0) · [SHA-256 checksum](https://github.com/ademediuk/mac-paste-cache/releases/download/v0.3.0/MacPasteCache-0.3.0.dmg.sha256)
+[Release notes](https://github.com/ademediuk/mac-paste-cache/releases/tag/v1.0.0) · [SHA-256 checksum](https://github.com/ademediuk/mac-paste-cache/releases/download/v1.0.0/MacPasteCache-1.0.0.dmg.sha256)
 <!-- download:end -->
 
 [All versions](../../releases)
